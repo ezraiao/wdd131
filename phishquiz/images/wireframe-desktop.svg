@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Arial, sans-serif" font-size="14">
+  <rect width="900" height="600" fill="#fff"/>
+  <rect x="5" y="5" width="890" height="590" fill="none" stroke="#333" stroke-width="2"/>
+  <!-- header -->
+  <rect x="20" y="20" width="860" height="60" fill="#e6e6e6" stroke="#555"/>
+  <rect x="32" y="32" width="36" height="36" fill="#fff" stroke="#555"/>
+  <line x1="32" y1="32" x2="68" y2="68" stroke="#999"/><line x1="68" y1="32" x2="32" y2="68" stroke="#999"/>
+  <text x="82" y="56" font-weight="bold" font-size="16">Phish or Not?</text>
+  <text x="620" y="56">Quiz</text><text x="680" y="56">Tips</text><text x="740" y="56">About</text>
+  <!-- hero -->
+  <rect x="20" y="95" width="860" height="110" fill="#f2f2f2" stroke="#555"/>
+  <line x1="20" y1="95" x2="880" y2="205" stroke="#bbb"/><line x1="880" y1="95" x2="20" y2="205" stroke="#bbb"/>
+  <rect x="300" y="128" width="300" height="44" fill="#fff" stroke="#555"/>
+  <text x="450" y="148" text-anchor="middle" font-weight="bold">Hero image + intro text</text>
+  <text x="450" y="165" text-anchor="middle" font-size="12">[ Start Quiz ]   Filter: All &#9662;</text>
+  <!-- left column card -->
+  <rect x="20" y="220" width="540" height="230" fill="#fafafa" stroke="#555" stroke-width="2"/>
+  <text x="38" y="248" font-weight="bold">From: support@paypa1.com</text>
+  <text x="38" y="272">Subject: Your account is locked!</text>
+  <line x1="38" y1="298" x2="540" y2="298" stroke="#bbb" stroke-width="9"/>
+  <line x1="38" y1="320" x2="540" y2="320" stroke="#bbb" stroke-width="9"/>
+  <line x1="38" y1="342" x2="480" y2="342" stroke="#bbb" stroke-width="9"/>
+  <rect x="38" y="362" width="130" height="30" fill="#e6e6e6" stroke="#555"/>
+  <text x="103" y="382" text-anchor="middle">[ link ]</text>
+  <text x="545" y="440" text-anchor="end" fill="#666" font-size="12">Message card (from JS)</text>
+  <!-- buttons -->
+  <rect x="20" y="465" width="260" height="50" rx="6" fill="#e6e6e6" stroke="#555"/>
+  <text x="150" y="495" text-anchor="middle" font-weight="bold">PHISH</text>
+  <rect x="300" y="465" width="260" height="50" rx="6" fill="#e6e6e6" stroke="#555"/>
+  <text x="430" y="495" text-anchor="middle" font-weight="bold">SAFE</text>
+  <!-- right column -->
+  <rect x="580" y="220" width="300" height="80" fill="#fff" stroke="#555"/>
+  <text x="598" y="248">Question 3 of 8</text>
+  <text x="862" y="248" text-anchor="end" font-weight="bold">Score: 2</text>
+  <rect x="598" y="265" width="264" height="10" fill="#e6e6e6" stroke="#555"/>
+  <rect x="598" y="265" width="99" height="10" fill="#999"/>
+  <rect x="580" y="315" width="300" height="200" fill="#fff" stroke="#555" stroke-dasharray="6 4"/>
+  <text x="598" y="342" font-weight="bold">Feedback / Red flags</text>
+  <text x="598" y="370">&#8226; Fake sender address</text>
+  <text x="598" y="394">&#8226; Urgent words "locked!"</text>
+  <text x="598" y="418">&#8226; Link go to strange site</text>
+  <rect x="770" y="470" width="92" height="32" rx="4" fill="#e6e6e6" stroke="#555"/>
+  <text x="816" y="491" text-anchor="middle">Next &#8594;</text>
+  <!-- footer -->
+  <rect x="20" y="530" width="860" height="50" fill="#e6e6e6" stroke="#555"/>
+  <text x="450" y="560" text-anchor="middle">Footer &#169; Ezra Iao | BYU-Idaho WDD 131</text>
+</svg>

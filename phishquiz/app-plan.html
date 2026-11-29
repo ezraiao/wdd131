@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Web app plan for Phish or Not, a quiz that teaches people how to spot phishing emails.">
+  <meta name="author" content="Ezra Iao">
+  <title>App Plan | Phish or Not Quiz</title>
+  <link rel="stylesheet" href="styles/site-plan.css">
+</head>
+<body>
+  <header>
+    <h1>Phish or Not? &ndash; Web App Plan</h1>
+    <p>WDD 131 Final Project | Ezra Iao</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Purpose and Audience</h2>
+      <p><strong>Purpose:</strong> Phish or Not is a short quiz app that show the user fake sample emails and text messages, and the user need to decide if it is a phishing scam or a safe message. After each answer the app explain the warning signs, so the user can learn how to protect their accounts and personal info.</p>
+      <p><strong>Audience:</strong> The app is for college students and normal people who use email every day but do not know a lot about cybersecurity. Also it can help older family members who get many scam messages. The words will be simple and the buttons will be big and easy to use on a phone.</p>
+    </section>
+
+    <section>
+      <h2>Description of the Dynamic Elements</h2>
+      <p>JavaScript will make the quiz work. These are the dynamic parts I plan to build:</p>
+      <ul>
+        <li><strong>Question cards:</strong> All the sample messages are saved in an array of objects. JavaScript will build each message card in the page using template literals, not hardcoded HTML.</li>
+        <li><strong>Answer buttons:</strong> The user click "Phish" or "Safe". An event listener check the answer, and the card change color (green for correct, red for wrong).</li>
+        <li><strong>Feedback box:</strong> After answering, a box show up with the red flags for that message (for example fake sender address, urgent words, strange link).</li>
+        <li><strong>Score and progress:</strong> The score and "Question 3 of 8" text update after every answer.</li>
+        <li><strong>Category filter:</strong> A dropdown let user pick "All", "Email" or "Text message". The quiz use the <code>filter()</code> method to only show that type.</li>
+        <li><strong>Results screen:</strong> At the end, it show the final score and a different message depend on how good the user did. It use <code>reduce()</code> to count the correct answers and <code>map()</code> to list the questions the user missed.</li>
+        <li><strong>Restart button:</strong> Reset the score and shuffle the questions again.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Pseudocode &ndash; Computational Thinking</h2>
+      <h3>Data</h3>
+      <pre><code>CREATE array "questions" of objects, each object has:
+    id, type ("email" or "text"), sender, subject, message,
+    isPhish (true / false), redFlags (array of strings)
+
+CREATE object "quiz" to keep the state:
+    currentIndex = 0
+    answers = empty array
+    activeList = empty array</code></pre>
+
+      <h3>When the page load</h3>
+      <pre><code>SELECT the start button, filter dropdown, card area,
+       feedback box, score text, and results section
+ADD click listener on start button -> call startQuiz()
+ADD change listener on filter dropdown -> call startQuiz()</code></pre>
+
+      <h3>function startQuiz()</h3>
+      <pre><code>GET the value of the filter dropdown
+IF value is "all"
+    activeList = copy of questions
+ELSE
+    activeList = questions.filter(q => q.type equals value)
+SHUFFLE activeList
+SET currentIndex to 0 and answers to empty
+HIDE results section
+CALL showQuestion()</code></pre>
+
+      <h3>function showQuestion()</h3>
+      <pre><code>GET question = activeList[currentIndex]
+BUILD card HTML with template literal (sender, subject, message)
+PUT card HTML inside card area
+UPDATE progress text "Question X of Y"
+HIDE feedback box
+ADD click listener on "Phish" button -> checkAnswer(true)
+ADD click listener on "Safe" button  -> checkAnswer(false)</code></pre>
+
+      <h3>function checkAnswer(userChoice)</h3>
+      <pre><code>GET question = activeList[currentIndex]
+IF userChoice equals question.isPhish
+    ADD class "correct" to card
+    PUSH { id, correct: true } into quiz.answers
+ELSE
+    ADD class "wrong" to card
+    PUSH { id, correct: false } into quiz.answers
+DISABLE both answer buttons
+CALL showFeedback(question)
+UPDATE score text</code></pre>
+
+      <h3>function showFeedback(question)</h3>
+      <pre><code>question.redFlags.forEach(flag => add a list item to feedback list)
+IF question.isPhish is false
+    SHOW "This one is safe" with the reasons
+SHOW feedback box and "Next" button
+ADD click listener on "Next" -> call nextQuestion()</code></pre>
+
+      <h3>function nextQuestion()</h3>
+      <pre><code>ADD 1 to currentIndex
+IF currentIndex is less than activeList.length
+    CALL showQuestion()
+ELSE
+    CALL showResults()</code></pre>
+
+      <h3>function showResults()</h3>
+      <pre><code>score = quiz.answers.reduce(count the correct ones)
+missed = activeList that was wrong .map(q => q.subject)
+IF score equals total
+    message = "Perfect! You are a phishing expert."
+ELSE IF score is 70% or more
+    message = "Good job! Just watch out for a few tricks."
+ELSE
+    message = "Be careful! Review the red flags and try again."
+SHOW score, message, and missed list in results section
+ADD click listener on "Try again" button -> call startQuiz()</code></pre>
+    </section>
+
+    <section>
+      <h2>Wireframes</h2>
+      <p>The app is one page. The first wireframe is the mobile view (designed first), the second one is for larger screens like a laptop.</p>
+      <div class="wireframes">
+        <figure>
+          <img src="images/wireframe-mobile.svg" alt="Mobile wireframe: header with logo and title, filter dropdown, message card, Phish and Safe buttons, feedback box, score bar, and footer stacked in one column." width="360" height="740" loading="lazy">
+          <figcaption>Mobile view</figcaption>
+        </figure>
+        <figure>
+          <img src="images/wireframe-desktop.svg" alt="Desktop wireframe: header with navigation, hero image, two columns with the message card and answer buttons on the left and the score, progress and feedback on the right, then footer." width="900" height="600" loading="lazy">
+          <figcaption>Desktop view</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Ezra Iao | BYU-Idaho WDD 131</p>
+  </footer>
+</body>
+</html>
