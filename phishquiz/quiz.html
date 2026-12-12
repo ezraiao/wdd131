@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Phish or Not is a quick quiz that teaches you how to spot phishing emails and scam text messages.">
+  <meta name="author" content="Ezra Iao">
+  <title>Phish or Not? | Spot the Scam Quiz</title>
+  <link rel="stylesheet" href="styles/quiz.css">
+  <script src="scripts/quiz.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="images/logo.svg" alt="" width="40" height="40">
+      <span>Phish or Not?</span>
+    </div>
+    <nav aria-label="Main">
+      <a href="#quiz">Quiz</a>
+      <a href="#tips">Tips</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="images/hero.svg" alt="An email envelope caught on a fishing hook" width="320" height="200">
+      <div class="hero-text">
+        <h1>Can you spot the scam?</h1>
+        <p>Read each email or text message and decide: is it <strong>phishing</strong> or <strong>safe</strong>? After every answer you will see the warning signs.</p>
+        <div class="controls">
+          <label for="filter">Message type</label>
+          <select id="filter">
+            <option value="all">All messages</option>
+            <option value="email">Emails only</option>
+            <option value="text">Text messages only</option>
+          </select>
+          <button id="start" class="btn btn-primary">Start Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="quiz" hidden>
+      <div class="quiz-left">
+        <article id="card" class="card" aria-live="polite"></article>
+        <div class="answer-buttons">
+          <button id="phishBtn" class="btn btn-answer">🎣 Phish</button>
+          <button id="safeBtn" class="btn btn-answer">✅ Safe</button>
+        </div>
+      </div>
+
+      <div class="quiz-right">
+        <div class="status">
+          <p id="progress">Question 1 of 8</p>
+          <p id="score">Score: 0</p>
+          <div class="bar" aria-hidden="true"><div id="barFill" class="bar-fill"></div></div>
+        </div>
+
+        <div id="feedback" class="feedback" aria-live="polite" hidden>
+          <h2 id="feedbackTitle">Red flags</h2>
+          <p id="verdict"></p>
+          <ul id="flagList"></ul>
+          <button id="nextBtn" class="btn btn-primary">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" hidden></section>
+
+    <section id="tips" class="tips">
+      <h2>Quick tips to stay safe</h2>
+      <ul>
+        <li><strong>Check the sender.</strong> Look closely at the email address, not only the name.</li>
+        <li><strong>Slow down.</strong> Scammers use urgent words like "now" or "locked" to rush you.</li>
+        <li><strong>Don't trust the link.</strong> Go to the website yourself instead of clicking.</li>
+        <li><strong>Never share codes.</strong> Real companies will not ask for your password or login code.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="about">
+    <p>Phish or Not? was made by Ezra Iao for WDD 131 at BYU-Idaho. All messages in this quiz are fake examples for learning.</p>
+    <p>&copy; <span id="year">2026</span> Ezra Iao</p>
+  </footer>
+</body>
+</html>
