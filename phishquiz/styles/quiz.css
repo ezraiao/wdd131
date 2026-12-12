@@ -1,0 +1,347 @@
+:root {
+  --navy: #1b3a5c;
+  --navy-dark: #12283f;
+  --red: #b3261e;
+  --green: #1e6b34;
+  --light: #f4f6f8;
+  --text: #1f2328;
+  --muted: #4a5560;
+  --border: #ccd3da;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--light);
+}
+
+/* ---------- Header ---------- */
+header {
+  background-color: var(--navy);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 1rem;
+  padding: 0.25rem 0;
+}
+
+nav a:hover,
+nav a:focus {
+  text-decoration: underline;
+}
+
+/* ---------- Layout ---------- */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+section {
+  margin-bottom: 1.5rem;
+}
+
+h1,
+h2 {
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin: 0.5rem 0;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background-color: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.hero img {
+  max-width: 100%;
+  height: auto;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: stretch;
+  margin-top: 1rem;
+}
+
+label {
+  font-weight: bold;
+  text-align: left;
+}
+
+select {
+  font-size: 1rem;
+  padding: 0.6rem;
+  border: 2px solid var(--navy);
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--text);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.btn:focus-visible,
+select:focus-visible,
+nav a:focus-visible {
+  outline: 3px solid #f2b705;
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--navy);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--navy-dark);
+}
+
+.btn-answer {
+  flex: 1;
+  background-color: #fff;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}
+
+.btn-answer:hover:not(:disabled) {
+  background-color: var(--navy);
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Quiz ---------- */
+.quiz {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.card {
+  background-color: #fff;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  border-left-width: 8px;
+}
+
+.card .type {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+.card p {
+  margin: 0.3rem 0;
+}
+
+.card .body {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.fake-link {
+  color: #0b57d0;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.card.correct {
+  border-color: var(--green);
+  background-color: #eef8f1;
+}
+
+.card.wrong {
+  border-color: var(--red);
+  background-color: #fdf0ef;
+}
+
+.answer-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.status,
+.feedback {
+  background-color: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.status p {
+  margin: 0;
+  font-weight: bold;
+}
+
+#score {
+  float: right;
+  margin-top: -1.6rem;
+}
+
+.bar {
+  height: 10px;
+  background-color: #e3e8ed;
+  border-radius: 5px;
+  margin-top: 0.75rem;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0;
+  background-color: var(--navy);
+  transition: width 0.3s;
+}
+
+.feedback {
+  margin-top: 1rem;
+  border-style: dashed;
+}
+
+.feedback h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+}
+
+#verdict {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.verdict-correct {
+  color: var(--green);
+}
+
+.verdict-wrong {
+  color: var(--red);
+}
+
+/* ---------- Results ---------- */
+.results {
+  background-color: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.results .big-score {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--navy);
+  margin: 0;
+}
+
+.results ul {
+  text-align: left;
+  display: inline-block;
+}
+
+/* ---------- Tips ---------- */
+.tips {
+  background-color: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.tips h2 {
+  margin-top: 0;
+}
+
+.tips li {
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: var(--navy);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.95rem;
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 750px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  .controls {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .quiz {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+
+  .feedback {
+    margin-top: 1rem;
+  }
+}
